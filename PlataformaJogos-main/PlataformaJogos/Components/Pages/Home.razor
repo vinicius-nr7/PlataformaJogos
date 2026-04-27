@@ -1,0 +1,142 @@
+﻿@page "/"
+@inject CartService CartService
+<PageTitle>PlataformaJogos</PageTitle>
+
+<!-- Banner -->
+<div class="banner">
+    <h1>🎮 PlataformaJogos</h1>
+    <p>Descubra aventuras épicas e os jogos mais vendidos</p>
+    <NavLink class="btn btn-success btn-lg" href="/jogos">Explorar catálogo</NavLink>
+</div>
+
+<!-- Vitrine horizontal -->
+<section class="store-section">
+<div class="section-heading">
+    <h3 class="mt-4 mb-0">🔥 Mais vendidos</h3>
+    <p class="text-muted mb-3">Deslize horizontalmente para navegar pelas capas em destaque.</p>
+</div>
+<div class="games-carousel" aria-label="Carrossel de jogos mais vendidos">
+
+    <!-- COD -->
+    <div class="game-card">
+        <img src="/images/cod.jpg" alt="COD">
+        <h6>COD</h6>
+        <p class="text-muted small">Ação intensa</p>
+        <h6 class="fw-bold">R$ 199,90</h6>
+        <button class="btn btn-sm btn-primary w-100"
+                @onclick="@(() => CartService.AddToCart("COD", 199.90))">
+            🛒 Comprar
+        </button>
+    </div>
+
+    <!-- FIFA -->
+    <div class="game-card">
+        <img src="/images/fifa23.jpg" alt="FIFA 23">
+        <h6>FIFA 23</h6>
+        <p class="text-muted small">Futebol realista</p>
+        <h6 class="fw-bold">R$ 249,90</h6>
+        <button class="btn btn-sm btn-success w-100"
+                @onclick="@(() => CartService.AddToCart("FIFA 23", 249.90))">
+            🛒 Comprar
+        </button>
+    </div>
+
+    <!-- GTA -->
+    <div class="game-card">
+        <img src="/images/gta5.jpg" alt="GTA V">
+        <h6>GTA V</h6>
+        <p class="text-muted small">Mundo aberto</p>
+        <h6 class="fw-bold">R$ 299,90</h6>
+        <button class="btn btn-sm btn-danger w-100"
+                @onclick="@(() => CartService.AddToCart("GTA V", 299.90))">
+            🛒 Comprar
+        </button>
+    </div>
+
+    <!-- HALO -->
+    <div class="game-card">
+        <img src="/images/halo.jpg" alt="HALO">
+        <h6>HALO</h6>
+        <p class="text-muted small">Sci-fi épico</p>
+        <h6 class="fw-bold">R$ 279,90</h6>
+        <button class="btn btn-sm btn-warning w-100"
+                @onclick="@(() => CartService.AddToCart("HALO", 279.90))">
+            🛒 Comprar
+        </button>
+    </div>
+
+    <!-- MARIO -->
+    <div class="game-card">
+        <img src="/images/mario.jpg" alt="Mario">
+        <h6>MARIO</h6>
+        <p class="text-muted small">Clássico Nintendo</p>
+        <h6 class="fw-bold">R$ 199,90</h6>
+        <button class="btn btn-sm btn-info w-100"
+                @onclick="@(() => CartService.AddToCart("MARIO", 199.90))">
+            🛒 Comprar
+        </button>
+    </div>
+
+    <!-- MINECRAFT -->
+    <div class="game-card">
+        <img src="/images/minecraft.jpg" alt="Minecraft">
+        <h6>MINECRAFT</h6>
+        <p class="text-muted small">Criatividade total</p>
+        <h6 class="fw-bold">R$ 149,90</h6>
+        <button class="btn btn-sm btn-dark w-100"
+                @onclick="@(() => CartService.AddToCart("MINECRAFT", 149.90))">
+            🛒 Comprar
+        </button>
+    </div>
+
+    <!-- POKEMON -->
+    <div class="game-card">
+        <img src="/images/pokemon.jpg" alt="Pokemon">
+        <h6>POKEMON</h6>
+        <p class="text-muted small">Aventura e captura</p>
+        <h6 class="fw-bold">R$ 179,90</h6>
+        <button class="btn btn-sm btn-secondary w-100"
+                @onclick="@(() => CartService.AddToCart("POKEMON", 179.90))">
+            🛒 Comprar
+        </button>
+    </div>
+
+    <!-- SONIC -->
+    <div class="game-card">
+        <img src="/images/sonic.jpg" alt="Sonic">
+        <h6>SONIC</h6>
+        <p class="text-muted small">Velocidade máxima</p>
+        <h6 class="fw-bold">R$ 159,90</h6>
+        <button class="btn btn-sm btn-primary w-100"
+                @onclick="@(() => CartService.AddToCart("SONIC", 159.90))">
+            🛒 Comprar
+        </button>
+    </div>
+
+    <!-- STREET FIGHTER -->
+    <div class="game-card">
+        <img src="/images/streetfighter.jpg" alt="Street Fighter">
+        <h6>STREET FIGHTER</h6>
+        <p class="text-muted small">Lutas clássicas</p>
+        <h6 class="fw-bold">R$ 199,90</h6>
+        <button class="btn btn-sm btn-danger w-100"
+                @onclick="@(() => CartService.AddToCart("STREET FIGHTER", 199.90))">
+            🛒 Comprar
+        </button>
+    </div>
+
+    <!-- ZELDA -->
+    <div class="game-card">
+        <img src="/images/zelda.jpg" alt="Zelda">
+        <h6>ZELDA</h6>
+        <p class="text-muted small">Exploração épica</p>
+        <h6 class="fw-bold">R$ 299,90</h6>
+        <button class="btn btn-sm btn-success w-100"
+                @onclick="@(() => CartService.AddToCart("ZELDA", 299.90))">
+            🛒 Comprar
+        </button>
+    </div>
+</div>
+</section>
+
+

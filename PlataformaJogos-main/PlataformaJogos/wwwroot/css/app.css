@@ -1,0 +1,149 @@
+﻿/* Banner estilo Xbox */
+.banner {
+    background:
+        linear-gradient(rgba(10, 18, 38, 0.45), rgba(10, 18, 38, 0.7)),
+        url('/images/halo.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.banner h1,
+.banner p {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.store-section {
+    padding-block: 0.5rem 1rem;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.carousel-status {
+    min-width: 72px;
+    text-align: center;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+/* Vitrine horizontal */
+.games-carousel {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 4px 14px;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+}
+
+    .games-carousel::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .games-carousel::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+
+/* Card de jogo */
+.game-card {
+    flex: 0 0 220px;
+    width: 220px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background: #fff;
+    padding: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    scroll-snap-align: start;
+}
+
+    .game-card img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 8px;
+    }
+
+    .game-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-top: 0.5rem;
+}
+
+.catalog-item {
+    min-width: 0;
+}
+
+    .catalog-item .card {
+        border-radius: 18px;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .catalog-item .card-img-top {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        background: #f3f3f3;
+    }
+
+    .catalog-item .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .catalog-item .card-body .btn {
+        margin-top: auto;
+    }
+
+@media (max-width: 768px) {
+    .game-card {
+        flex-basis: 180px;
+        width: 180px;
+    }
+
+    .section-heading {
+        align-items: start;
+    }
+
+    .carousel-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .catalog-grid {
+        grid-template-columns: 1fr;
+    }
+}

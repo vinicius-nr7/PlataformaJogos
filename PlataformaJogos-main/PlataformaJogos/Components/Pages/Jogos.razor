@@ -1,0 +1,91 @@
+﻿@page "/jogos"
+@inject CartService CartService
+
+<PageTitle>Loja de Jogos</PageTitle>
+
+<section class="store-section">
+<div class="section-heading">
+    <div>
+        <h1>🎮 Loja de Jogos</h1>
+        <p>Visualize 4 jogos por vez e avance para o próximo grupo quando quiser.</p>
+    </div>
+    <div class="carousel-controls" aria-label="Controles do carrossel da loja">
+        <button class="btn btn-outline-dark" @onclick="PreviousPage" disabled="@IsFirstPage">Anterior</button>
+        <span class="carousel-status">@CurrentPageLabel</span>
+        <button class="btn btn-dark" @onclick="NextPage" disabled="@IsLastPage">Próximo</button>
+    </div>
+</div>
+
+<div class="catalog-grid" aria-label="Carrossel paginado de jogos da loja">
+@foreach (var jogo in VisibleGames)
+{
+    <div class="catalog-item">
+        <div class="card shadow-lg @jogo.BorderClass h-100">
+            <img src="@jogo.ImageUrl" class="card-img-top" alt="@jogo.Name">
+            <div class="card-body text-center">
+                <h5 class="card-title fs-4 fw-bold @jogo.TextClass text-uppercase">@jogo.Name</h5>
+                <h6 class="text-muted">@jogo.Description</h6>
+                <h5 class="text-dark fw-bold">💲 @jogo.Price.ToString("N2")</h5>
+                <button class="btn @jogo.ButtonClass w-100" @onclick="@(() => CartService.AddToCart(jogo.Name, jogo.Price))">🛒 Adicionar</button>
+            </div>
+        </div>
+    </div>
+}
+</div>
+</section>
+
+@code {
+    private const int PageSize = 4;
+
+    private readonly List<GameCatalogItem> Games =
+    [
+        new(1, "COD", "images/cod.jpg", "Ação intensa e combates militares", 199.90, "border-primary", "text-primary", "btn-primary"),
+        new(2, "FIFA 23", "images/fifa23.jpg", "O melhor do futebol virtual", 249.90, "border-success", "text-success", "btn-success"),
+        new(3, "GTA V", "images/gta5.jpg", "Mundo aberto cheio de ação e liberdade", 299.90, "border-danger", "text-danger", "btn-danger"),
+        new(4, "HALO", "images/halo.jpg", "Batalhas épicas no espaço", 279.90, "border-warning", "text-warning", "btn-warning"),
+        new(5, "MARIO", "images/mario.jpg", "Aventura clássica da Nintendo", 199.90, "border-info", "text-info", "btn-info"),
+        new(6, "MINECRAFT", "images/minecraft.jpg", "Crie e explore mundos infinitos", 149.90, "border-dark", "text-dark", "btn-dark"),
+        new(7, "POKEMON", "images/pokemon.jpg", "Capture e treine criaturas lendárias", 179.90, "border-secondary", "text-secondary", "btn-secondary"),
+        new(8, "SONIC", "images/sonic.jpg", "Velocidade e aventura", 159.90, "border-primary", "text-primary", "btn-primary"),
+        new(9, "STREETFIGHTER", "images/streetfighter.jpg", "Lutas intensas e personagens icônicos", 189.90, "border-danger", "text-danger", "btn-danger"),
+        new(10, "ZELDA", "images/zelda.jpg", "Exploração e aventura épica", 299.90, "border-success", "text-success", "btn-success")
+    ];
+
+    private int currentPage;
+
+    private IEnumerable<GameCatalogItem> VisibleGames => Games.Skip(currentPage * PageSize).Take(PageSize);
+
+    private int TotalPages => (int)Math.Ceiling(Games.Count / (double)PageSize);
+
+    private bool IsFirstPage => currentPage == 0;
+
+    private bool IsLastPage => currentPage >= TotalPages - 1;
+
+    private string CurrentPageLabel => $"{currentPage + 1} / {TotalPages}";
+
+    private void PreviousPage()
+    {
+        if (!IsFirstPage)
+        {
+            currentPage--;
+        }
+    }
+
+    private void NextPage()
+    {
+        if (!IsLastPage)
+        {
+            currentPage++;
+        }
+    }
+
+    private sealed record GameCatalogItem(
+        int Id,
+        string Name,
+        string ImageUrl,
+        string Description,
+        double Price,
+        string BorderClass,
+        string TextClass,
+        string ButtonClass);
+}
